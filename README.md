@@ -12,7 +12,7 @@ first when the repo matches its `filePatterns`.
 | --- | --- | --- |
 | Node CI | [`node-ci.yml@v1`](https://github.com/The-Running-Dev/GitHub-ActionTemplates/blob/main/docs/node-ci.md) | `package.json` |
 | PowerShell CI | [`pwsh-ci.yml@v1`](https://github.com/The-Running-Dev/GitHub-ActionTemplates/blob/main/docs/pwsh-ci.md) | `*.psd1`, `*.ps1` |
-| .NET | [`dotnet.yml@v1`](https://github.com/The-Running-Dev/GitHub-ActionTemplates/blob/main/docs/dotnet.md) | `*.sln`, `*.slnx`, `*.csproj`, `global.json`, `Directory.Build.props` |
+| .NET | [`dotnet.yml@v2`](https://github.com/The-Running-Dev/GitHub-ActionTemplates/blob/main/docs/dotnet.md) | `*.sln`, `*.slnx`, `*.csproj`, `global.json`, `Directory.Build.props` |
 | Docs | [`docs.yml@v1`](https://github.com/The-Running-Dev/GitHub-ActionTemplates/blob/main/docs/docs.md) | `docusaurus.config.*` |
 | Pages | [`pages.yml@v1`](https://github.com/The-Running-Dev/GitHub-ActionTemplates/blob/main/docs/pages.md) | `index.html`, `vite.config.*` |
 | Container | [`container.yml@v1`](https://github.com/The-Running-Dev/GitHub-ActionTemplates/blob/main/docs/container.md) | `Dockerfile*`, `compose.yml` |
@@ -22,6 +22,11 @@ first when the repo matches its `filePatterns`.
 
 The library templates need no inputs. Each links to its inputs page; add `with:` lines there as
 needed. npm package passes an `NPM_TOKEN` secret, which can be dropped with trusted publishing.
+
+.NET packs, and a `v*` tag publishes to GitHub Packages. For nuget.org, uncomment the three
+nuget.org lines in the template; its header lists the one-time setup: the `release` environment
+and one nuget.org trusted publishing policy naming the caller file `dotnet.yml` and environment
+`release`.
 
 The Claude templates need the [Claude GitHub App](https://github.com/apps/claude) on the repo
 and a `CLAUDE_CODE_OAUTH_TOKEN` secret (repo or org level).

@@ -1,5 +1,12 @@
 # .NET from the shared library: build, test and coverage on every push and pull request;
 # a v* tag packs and publishes. Inputs: https://github.com/The-Running-Dev/GitHub-ActionTemplates/blob/main/docs/dotnet.md
+#
+# Packages go to GitHub Packages by default. To publish to nuget.org instead, through trusted
+# publishing (no API key), uncomment the three nuget.org lines below and, once per repository:
+#   1. Create the environment `release`, deployable from the branch `main` and from `v*` tags.
+#   2. On nuget.org (Trusted Publishing, from the account menu) add one policy: this repository,
+#      workflow file `dotnet.yml` (this file's name; the policy names the caller, not the shared
+#      workflow), environment `release`.
 name: .NET
 
 on:
@@ -16,6 +23,10 @@ jobs:
       contents: write
       packages: write
       id-token: write
-    uses: The-Running-Dev/GitHub-ActionTemplates/.github/workflows/dotnet.yml@v1
+    uses: The-Running-Dev/GitHub-ActionTemplates/.github/workflows/dotnet.yml@v2
     with:
       coverage: true
+      pack: true
+      # nuget-source: nuget.org
+      # nuget-user: therunningdev
+      # environment: release
